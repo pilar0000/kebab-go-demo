@@ -34,3 +34,12 @@
 .decisionActions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:22px}
 @media (max-width:950px){.restaurantList{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:650px){.restaurantList{grid-template-columns:1fr}.photoWrap{width:76px;height:74px}.decisionContent{padding:18px}.decisionRestaurant img{width:98px;height:95px}.decisionRestaurant h3{font-size:27px}.decisionTotals{gap:12px}.decisionTotals strong{font-size:31px}.searchLabel{min-width:100%}.mapControls button{width:36px;height:36px}}
+
+/* Establecimientos reales y mapa externo. Conserva la estética de Kebab & Go. */
+.realMap {height:390px;background:#f7ede2;position:relative;}
+.realMap iframe {display:block;width:100%;height:100%;border:0;}
+.realMapLinks {display:flex;flex-direction:column;gap:8px;padding:14px 18px;font-size:13px;border-top:1px solid var(--line);background:var(--surface);color:var(--muted);}
+.realMapLinks a,.miniMapLink {color:var(--orange);font-weight:900;text-decoration:underline;text-underline-offset:3px;}
+.externalOrder {display:flex;margin-top:18px;width:100%;}
+.restCard .restText small{line-height:1.45;}
+@media (max-width:650px){.realMap{height:320px}}
