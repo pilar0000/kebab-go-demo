@@ -1,0 +1,24 @@
+KEBAB & GO · DEMO FUNCIONAL (Sprint 3)
+
+INICIO
+Abre index.html en Chrome o Edge (no necesita servidor ni instalación).
+
+QUÉ SE PUEDE HACER
+1. Buscar restaurantes por nombre, zona o radio y ordenarlos.
+2. Explorar el mapa esquemático con zoom (+/−/restablecer) y seleccionar un pin o una tarjeta.
+3. Ver fotografías ilustrativas de restaurantes ficticios; el menú conserva sus emojis.
+4. Añadir y quitar productos al carrito de cada restaurante.
+5. Comparar cuatro opciones de compra con precios ficticios.
+6. Elegir una opción y consultar la pantalla final, donde se ve coste y diferencia de precio.
+7. Empezar otro pedido.
+
+IMPORTANTE
+Esta demo NO dispone de mapa geográfico real, GPS, reseñas de clientes reales, precios reales, pagos ni pedidos. Los restaurantes, valoraciones y datos son ficticios. Las fotografías ilustrativas se reutilizan del proyecto KEBAB-GO facilitado por el equipo, y no corresponden a los negocios ficticios.
+
+PARA PRESENTAR (2 minutos)
+- 0:00–0:25: Explica que el usuario quiere comer un kebab y evitar comparar varias apps.
+- 0:25–1:05: Selecciona zona, encuentra un restaurante y muestra su menú.
+- 1:05–1:35: Añade un döner y bebida y compara los cuatro precios.
+- 1:35–2:00: Pulsa «Elegir esta opción» y muestra el coste y la diferencia.
+
+Todos los archivos se pueden servir en un hosting estático (por ejemplo GitHub Pages).
