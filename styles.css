@@ -1709,6 +1709,9 @@ body.dark .leaflet-popup-tip {
   place-items: center;
   padding: 16px;
 }
+.photoBox[hidden] {
+  display: none;
+}
 .photoBox figure {
   margin: 0;
   position: relative;
