@@ -180,7 +180,6 @@ function selectRestaurant(id) {
   state.compare = false;
   state.decision = null;
   renderAll();
-  $("pedido").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 function renderMenu() {
   const r = selected();
