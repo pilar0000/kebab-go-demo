@@ -139,9 +139,7 @@ const filtered = () =>
     .filter(
       (r) =>
         (state.zone === "todos" || state.zone === r.area) &&
-        r.name
-          .toLocaleLowerCase("es")
-          .includes(state.search.toLocaleLowerCase("es")),
+        norm(r.name).includes(norm(state.search)),
     )
     .sort((a, b) =>
       state.sort === "price"
