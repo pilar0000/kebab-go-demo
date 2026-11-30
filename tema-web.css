@@ -412,3 +412,10 @@ body.dark .leaflet-tile-pane {
 body.dark .liveMap {
   background: #1d1917;
 }
+
+/* Botón «Web»: vuelve a la página principal de Kebab & Go */
+.topbar nav a.webBtn{display:inline-flex;align-items:center;gap:4px;border:1px solid rgba(255,106,10,.6);border-radius:11px;padding:8px 12px;color:#fff;white-space:nowrap}
+.topbar nav a.webBtn:hover{background:rgba(255,106,10,.15);color:var(--gold)}
+@media (max-width:650px){.topbar nav a.webBtn{display:inline-flex;padding:8px 9px}.topbar nav{gap:6px}.topbar .mode,.topbar .loginBtn{padding:8px 9px}.topbar .cartTop{padding:8px 9px}}
+@media (max-width:400px){.brand{font-size:17px;gap:6px}.brand img{width:32px;height:32px}.webArrow{display:none}.cartTop{font-size:0}.cartTop::before{content:"🛒";font-size:16px}.cartTop span{font-size:12px;margin-left:5px}}
+@media (max-width:340px){.brand span{display:none}}
