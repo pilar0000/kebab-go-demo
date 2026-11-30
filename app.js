@@ -586,6 +586,8 @@ function initMap() {
     [40.4168, -3.7038],
     13,
   );
+  geo.map.on("focus", () => geo.map.scrollWheelZoom.enable());
+  geo.map.on("blur", () => geo.map.scrollWheelZoom.disable());
   geo.map.on("zoomstart", () => geo.map.closePopup());
   L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
     maxZoom: 19,
