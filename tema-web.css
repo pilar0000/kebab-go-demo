@@ -419,3 +419,16 @@ body.dark .liveMap {
 @media (max-width:650px){.topbar nav a.webBtn{display:inline-flex;padding:8px 9px}.topbar nav{gap:6px}.topbar .mode,.topbar .loginBtn{padding:8px 9px}.topbar .cartTop{padding:8px 9px}}
 @media (max-width:400px){.brand{font-size:17px;gap:6px}.brand img{width:32px;height:32px}.webArrow{display:none}.cartTop{font-size:0}.cartTop::before{content:"🛒";font-size:16px}.cartTop span{font-size:12px;margin-left:5px}}
 @media (max-width:340px){.brand span{display:none}}
+
+/* Pestañas de la ficha: Carta · Fotos · Reseñas (en horizontal) */
+.photosJump{display:none!important}
+.tabsFicha{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:8px;background:var(--surface);border-bottom:1px solid var(--line)}
+.tabFicha{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:11px;background:var(--soft);color:var(--muted);font:600 17px/1 "Oswald","Arial Narrow",Impact,sans-serif;letter-spacing:.4px;text-transform:uppercase;cursor:pointer;transition:background .2s,color .2s,border-color .2s,box-shadow .2s}
+.tabFicha:hover{color:var(--fg);border-color:rgba(255,106,10,.5)}
+.tabFicha.on{background:var(--orange);border-color:var(--orange);color:#1a0b00;box-shadow:0 8px 22px -10px rgba(255,106,10,.8)}
+.tabCuenta{font:700 12px/1 "Barlow",system-ui,sans-serif;min-width:22px;padding:4px 6px;border-radius:20px;background:rgba(0,0,0,.18);text-align:center}
+.tabCuenta:empty{display:none}
+.tabFicha:not(.on) .tabCuenta{background:var(--line);color:var(--fg)}
+#foodPhotos,#resenas{border-top:0}
+@media (prefers-reduced-motion:no-preference){#menuItems:not([hidden]),#foodPhotos:not([hidden]),#resenas:not([hidden]){animation:sube .35s ease-out both}}
+@media (max-width:650px){.tabsFicha{gap:4px;padding:6px}.tabFicha{font-size:15px;gap:5px;padding:8px 4px}.tabCuenta{font-size:11px;min-width:18px;padding:3px 5px}}
