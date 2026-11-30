@@ -11,14 +11,6 @@
   }
   if (btn) {
     btn.textContent = b.classList.contains("dark") ? "☀" : "☾";
-    btn.addEventListener("click", function () {
-      try {
-        localStorage.setItem(
-          "kebabgo-tema",
-          b.classList.contains("dark") ? "dark" : "light",
-        );
-      } catch (e) {}
-    });
   }
   if (
     !("IntersectionObserver" in window) ||

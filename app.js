@@ -527,10 +527,11 @@ $("cartTop").addEventListener("click", () => {
   });
 });
 $("themeBtn").addEventListener("click", () => {
-  document.body.classList.toggle("dark");
-  $("themeBtn").textContent = document.body.classList.contains("dark")
-    ? "☀"
-    : "☾";
+  const oscuro = document.body.classList.toggle("dark");
+  $("themeBtn").textContent = oscuro ? "☀" : "☾";
+  try {
+    localStorage.setItem("kebabgo-tema", oscuro ? "dark" : "light");
+  } catch (e) {}
 });
 /* ---------- Mapa en vivo y ubicación real del usuario ---------- */
 function distanceKm(r) {
