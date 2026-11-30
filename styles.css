@@ -25,7 +25,7 @@ body.dark {
 }
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 88px;
+  scroll-padding-top: 72px;
 }
 body {
   margin: 0;
@@ -270,6 +270,7 @@ a {
   max-width: 1260px;
   margin: 0 auto;
   padding: 63px 30px;
+  scroll-margin-top: -48px; /* 63px de padding menos ~15px de aire */
 }
 .sectionHeading {
   text-align: center;
@@ -1038,6 +1039,10 @@ select:focus-visible {
   }
   .section {
     padding: 46px 16px;
+    scroll-margin-top: -34px;
+  }
+  html {
+    scroll-padding-top: 58px;
   }
   .steps,
   .restaurantList {
@@ -1177,9 +1182,9 @@ select:focus-visible {
 .compareCard.best {
   background: color-mix(in srgb, var(--surface) 85%, #d6f5d6);
 }
-.decisionSection {
+/*.decisionSection {
   scroll-margin-top: 85px;
-}
+} */
 .decisionContent {
   border: 2px solid var(--line);
   border-radius: 20px;
@@ -1796,7 +1801,7 @@ body.dark .leaflet-popup-tip {
   border-radius: 10px;
 }
 #foodPhotos {
-  scroll-margin-top: 90px;
+  scroll-margin-top: 8px;
 }
 /* Carta en tarjetas con foto + descripción */
 .dishGrid {
