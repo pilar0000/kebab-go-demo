@@ -405,7 +405,7 @@ function renderCart() {
     const n = basket()[i] || 0;
     if (n)
       lines.push(
-        `<div class="cartLine"><span>${n} × ${p.name}</span><span>${money(n * p.price)}</span></div>`,
+        `<div class="cartLine"><span class="cartName">${p.name}</span><div class="qty"><button type="button" data-cart-qty="-1" data-index="${i}" aria-label="Quitar ${p.name}">−</button><b>${n}</b><button type="button" data-cart-qty="1" data-index="${i}" aria-label="Añadir otro ${p.name}">+</button></div><span>${money(n * p.price)}</span></div>`,
       );
   });
   $("topCount").textContent = quantity();
@@ -414,6 +414,10 @@ function renderCart() {
     : '<div class="cartEmpty">Todavía no has añadido productos. ¡Elige tu kebab favorito!</div>';
   $("compareBtn").disabled = !quantity();
 }
+$("cartContents").addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-cart-qty]");
+  if (btn) changeQty(+btn.dataset.index, +btn.dataset.cartQty);
+});
 function getPrices() {
   const base = subtotal();
   return providerFees
@@ -515,14 +519,19 @@ $("compareBtn").addEventListener("click", () => {
   renderDecision();
   $("comparar").scrollIntoView({ behavior: "smooth", block: "start" });
 });
-$("cartTop").addEventListener("click", () =>
-  $("pedido").scrollIntoView({ behavior: "smooth", block: "start" }),
-);
+$("cartTop").addEventListener("click", () => {
+  const movil = window.matchMedia("(max-width: 950px)").matches;
+  $(movil ? "cartPanel" : "pedido").scrollIntoView({
+    behavior: "smooth",
+    block: "start",
+  });
+});
 $("themeBtn").addEventListener("click", () => {
-  document.body.classList.toggle("dark");
-  $("themeBtn").textContent = document.body.classList.contains("dark")
-    ? "☀"
-    : "☾";
+  const oscuro = document.body.classList.toggle("dark");
+  $("themeBtn").textContent = oscuro ? "☀" : "☾";
+  try {
+    localStorage.setItem("kebabgo-tema", oscuro ? "dark" : "light");
+  } catch (e) {}
 });
 /* ---------- Mapa en vivo y ubicación real del usuario ---------- */
 function distanceKm(r) {
@@ -586,6 +595,9 @@ function initMap() {
     [40.4168, -3.7038],
     13,
   );
+  geo.map.on("focus", () => geo.map.scrollWheelZoom.enable());
+  geo.map.on("blur", () => geo.map.scrollWheelZoom.disable());
+  geo.map.on("zoomstart", () => geo.map.closePopup());
   L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
     maxZoom: 19,
     attribution:

@@ -25,7 +25,7 @@ body.dark {
 }
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 88px;
+  scroll-padding-top: 72px;
 }
 body {
   margin: 0;
@@ -103,6 +103,12 @@ a {
   padding: 9px 13px;
 }
 .mode {
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   font-size: 20px;
   line-height: 1;
 }
@@ -270,6 +276,7 @@ a {
   max-width: 1260px;
   margin: 0 auto;
   padding: 63px 30px;
+  scroll-margin-top: -48px; /* 63px de padding menos ~15px de aire */
 }
 .sectionHeading {
   text-align: center;
@@ -782,7 +789,36 @@ body.dark .map {
   font-size: 13px;
   margin: 10px 0;
 }
+.cartLine {
+  display: grid;
+  grid-template-columns: 1fr 88px 62px;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  margin: 10px 0;
+}
+.cartName {
+  min-width: 0;
+}
+.cartLine .qty {
+  gap: 6px;
+  justify-content: center;
+}
+.cartLine .qty b {
+  min-width: 18px;
+}
+.cartLine .qty button {
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  line-height: 1;
+}
 .cartLine span:last-child {
+  text-align: right;
   white-space: nowrap;
   font-weight: 700;
 }
@@ -1009,6 +1045,10 @@ select:focus-visible {
   }
   .section {
     padding: 46px 16px;
+    scroll-margin-top: -34px;
+  }
+  html {
+    scroll-padding-top: 58px;
   }
   .steps,
   .restaurantList {
@@ -1148,9 +1188,9 @@ select:focus-visible {
 .compareCard.best {
   background: color-mix(in srgb, var(--surface) 85%, #d6f5d6);
 }
-.decisionSection {
+/*.decisionSection {
   scroll-margin-top: 85px;
-}
+} */
 .decisionContent {
   border: 2px solid var(--line);
   border-radius: 20px;
@@ -1767,7 +1807,7 @@ body.dark .leaflet-popup-tip {
   border-radius: 10px;
 }
 #foodPhotos {
-  scroll-margin-top: 90px;
+  scroll-margin-top: 8px;
 }
 /* Carta en tarjetas con foto + descripción */
 .dishGrid {
