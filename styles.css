@@ -782,7 +782,36 @@ body.dark .map {
   font-size: 13px;
   margin: 10px 0;
 }
+.cartLine {
+  display: grid;
+  grid-template-columns: 1fr 88px 62px;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  margin: 10px 0;
+}
+.cartName {
+  min-width: 0;
+}
+.cartLine .qty {
+  gap: 6px;
+  justify-content: center;
+}
+.cartLine .qty b {
+  min-width: 18px;
+}
+.cartLine .qty button {
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  line-height: 1;
+}
 .cartLine span:last-child {
+  text-align: right;
   white-space: nowrap;
   font-weight: 700;
 }

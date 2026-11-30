@@ -405,7 +405,7 @@ function renderCart() {
     const n = basket()[i] || 0;
     if (n)
       lines.push(
-        `<div class="cartLine"><span>${n} × ${p.name}</span><span>${money(n * p.price)}</span></div>`,
+        `<div class="cartLine"><span class="cartName">${p.name}</span><div class="qty"><button type="button" data-cart-qty="-1" data-index="${i}" aria-label="Quitar ${p.name}">−</button><b>${n}</b><button type="button" data-cart-qty="1" data-index="${i}" aria-label="Añadir otro ${p.name}">+</button></div><span>${money(n * p.price)}</span></div>`,
       );
   });
   $("topCount").textContent = quantity();
@@ -414,6 +414,10 @@ function renderCart() {
     : '<div class="cartEmpty">Todavía no has añadido productos. ¡Elige tu kebab favorito!</div>';
   $("compareBtn").disabled = !quantity();
 }
+$("cartContents").addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-cart-qty]");
+  if (btn) changeQty(+btn.dataset.index, +btn.dataset.cartQty);
+});
 function getPrices() {
   const base = subtotal();
   return providerFees
