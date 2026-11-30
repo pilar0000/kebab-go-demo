@@ -268,14 +268,17 @@ const $ = (id) => document.getElementById(id);
 const money = (x) =>
   x.toLocaleString("es-ES", { style: "currency", currency: "EUR" });
 const selected = () => restaurants.find((r) => r.id === state.selected);
+const norm = (s) =>
+  s
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase();
 const filtered = () =>
   restaurants
     .filter(
       (r) =>
         (state.zone === "todos" || state.zone === r.area) &&
-        r.name
-          .toLocaleLowerCase("es")
-          .includes(state.search.toLocaleLowerCase("es")),
+        norm(r.name).includes(norm(state.search)),
     )
     .sort((a, b) =>
       state.sort === "distance" && state.user
