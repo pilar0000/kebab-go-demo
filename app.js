@@ -519,9 +519,13 @@ $("compareBtn").addEventListener("click", () => {
   renderDecision();
   $("comparar").scrollIntoView({ behavior: "smooth", block: "start" });
 });
-$("cartTop").addEventListener("click", () =>
-  $("pedido").scrollIntoView({ behavior: "smooth", block: "start" }),
-);
+$("cartTop").addEventListener("click", () => {
+  const movil = window.matchMedia("(max-width: 950px)").matches;
+  $(movil ? "cartPanel" : "pedido").scrollIntoView({
+    behavior: "smooth",
+    block: "start",
+  });
+});
 $("themeBtn").addEventListener("click", () => {
   document.body.classList.toggle("dark");
   $("themeBtn").textContent = document.body.classList.contains("dark")
