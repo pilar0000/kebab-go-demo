@@ -31,3 +31,5 @@
 .revPick button{color:color-mix(in srgb,var(--muted) 45%,transparent)}
 .cartTop,.loginBtn{white-space:nowrap}
 @media (max-width:650px){.reviews{padding:18px 12px}.loginBtn{padding:9px 10px}.loginNombre{display:none}}
+.loginCambio{background:none;border:0;padding:4px;color:var(--orange);font-weight:800;font-size:13px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.revForm .btn:disabled,.loginCard .btn:disabled{opacity:.6;cursor:wait}
